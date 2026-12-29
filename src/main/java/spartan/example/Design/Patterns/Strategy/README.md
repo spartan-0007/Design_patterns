@@ -14,6 +14,64 @@ Strategy is a behavioural design pattern that defines a family of algorithms, pu
 
 In the short `PaymentDemo`, the `checkout` method plays the role of the context.
 
+## UML diagrams
+
+### General structure
+
+```mermaid
+classDiagram
+    class Context {
+        -Strategy strategy
+        +execute()
+    }
+    class Strategy {
+        <<interface>>
+        +algorithm()
+    }
+    Context o--> Strategy
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+```
+
+### Robot example
+
+```mermaid
+classDiagram
+    class Robot {
+        <<abstract>>
+        #WalkableRobot walkBehavior
+        #TalkableRobot talkBehavior
+        #FlyableRobot flyBehavior
+        +walk()
+        +talk()
+        +fly()
+        +projection()*
+    }
+    class WalkableRobot {
+        <<interface>>
+        +walk()
+    }
+    class TalkableRobot {
+        <<interface>>
+        +talk()
+    }
+    class FlyableRobot {
+        <<interface>>
+        +fly()
+    }
+    Robot <|-- CompanionRobot
+    Robot <|-- WorkerRobot
+    Robot o--> WalkableRobot
+    Robot o--> TalkableRobot
+    Robot o--> FlyableRobot
+    WalkableRobot <|.. NormalWalk
+    WalkableRobot <|.. NoWalk
+    TalkableRobot <|.. NormalTalk
+    TalkableRobot <|.. NoTalk
+    FlyableRobot <|.. NormalFly
+    FlyableRobot <|.. NoFly
+```
+
 ## Examples
 
 These are simplified illustrations, not the actual code of any company.
